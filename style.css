@@ -1,0 +1,33 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f4f4f4);--dim:light-dark(#555,#b4b4b4);--rule:light-dark(#111,#f4f4f4);--red:#e4002b;--link:light-dark(#c30025,#ff6b83)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:20px;top:12px;background:#fff;color:#111;padding:10px 16px;z-index:9}
+header{border-top:10px solid var(--red);padding:18px max(5vw,20px)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px}
+.logo{font-weight:800;font-stretch:112%;font-size:20px;color:var(--ink);text-decoration:none;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:0 26px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--red)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;padding:14px 24px}
+.btn:hover{background:var(--red);color:#fff}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.redband{background:var(--red);color:#fff}.redband a:not(.btn){color:#fff}
+.redband .btn{background:#fff;color:#111}.redband .btn:hover{background:#111;color:#fff}
+.mail{font-weight:800;font-stretch:112%;font-size:clamp(28px,5.4vw,68px);line-height:1.1;letter-spacing:-.02em;color:inherit!important;text-decoration-thickness:4px;text-underline-offset:.14em;overflow-wrap:anywhere}
+footer{background:#111;color:#cfcfcf;padding:40px max(5vw,20px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}
+footer p{margin:0;max-width:56ch}footer a{color:#fff;display:inline-block;padding:4px 0}
+footer nav{flex-direction:column}footer nav a{font-weight:400;border:0;padding:4px 0}
+.prose{max-width:760px}.prose h2{font-size:27px;margin:1.7em 0 .5em}.prose h1{margin-bottom:.4em}.prose li{margin-bottom:.4em}.prose ul{padding-left:1.2em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
