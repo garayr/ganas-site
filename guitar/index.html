@@ -463,6 +463,7 @@
     .mode-toggle button:active,
     .tab:active{transform:scale(0.96);}
   }
+  #topicStatsCard, #speedRoundBtn, #speedBestWrap, #speedTimer{display:none !important;}
 </style>
 </head>
 <body>
@@ -832,7 +833,7 @@
     <!-- QUIZ PANEL -->
     <section id="panel-quiz" class="panel" aria-labelledby="quiz-h">
       <h1 id="quiz-h">Practice quiz</h1>
-      <p class="intro">Quick practice drills. Your streak and best score are kept on this device.</p>
+      <p class="intro">10 free questions a day, on any topic. Your best streak is kept in this browser.</p>
 
       <div class="quiz-top">
         <div class="mode-toggle" role="group" aria-label="Quiz topic">
@@ -2845,7 +2846,26 @@
   };
   var ALL_QUIZ_TOPICS = ['keys', 'modes', 'intervals', 'fretboard', 'caged'];
 
+  function quizCount(add){ // questions answered today
+    var now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-'), saved = null;
+    try { saved = JSON.parse(localStorage.getItem('ft_webquiz')); } catch(e){}
+    if (!saved || saved.day !== today) saved = quizCount.kept && quizCount.kept.day === today ? quizCount.kept : {day: today, n: 0};
+    saved.n += add || 0; quizCount.kept = saved;
+    if (add) try { localStorage.setItem('ft_webquiz', JSON.stringify(saved)); } catch(e){}
+    return saved.n;
+  }
+  function quizOver(){
+    quizState.current = null;
+    ['quizVisual', 'quizAnswers', 'quizNoteGrid'].forEach(function(id){ document.getElementById(id).innerHTML = ''; });
+    ['quizNoteGrid', 'quizPlayBtn', 'quizCheckBtn', 'quizNextBtn'].forEach(function(id){ document.getElementById(id).hidden = true; });
+    document.getElementById('quizLead').textContent = 'All done';
+    document.getElementById('quizHeadline').textContent = 'That’s your 10 free questions for today';
+    var fb = document.getElementById('quizFeedback'); fb.className = 'feedback';
+    fb.innerHTML = 'Come back tomorrow for more. <a href="../ganas-guitar.html" style="color:inherit;">See what’s coming in the app</a>';
+  }
   function nextQuestion(){
+    if (quizCount() >= 10){ quizOver(); return; }
+    document.getElementById('quizNextBtn').hidden = false;
     document.getElementById('quizFeedback').textContent = '';
     document.getElementById('quizFeedback').className = 'feedback';
     var effectiveMode = quizMode === 'all' ? pick(ALL_QUIZ_TOPICS) : quizMode;
@@ -2911,7 +2931,7 @@
       else if (!isCorrectNote && wasSelected) b.classList.add('incorrect');
     });
 
-    quizState.total++;
+    quizState.total++; quizCount(1);
     var topic = quizState.lastTopic;
     if (topic && quizState.topicStats[topic]) quizState.topicStats[topic].total++;
     var fb = document.getElementById('quizFeedback');
@@ -2941,7 +2961,7 @@
   function answerQuestion(choice, btnEl){
     var answersEl = document.getElementById('quizAnswers');
     Array.prototype.forEach.call(answersEl.children, function(b){ b.disabled = true; });
-    quizState.total++;
+    quizState.total++; quizCount(1);
     var topic = quizState.lastTopic;
     if (topic && quizState.topicStats[topic]) quizState.topicStats[topic].total++;
     var fb = document.getElementById('quizFeedback');
