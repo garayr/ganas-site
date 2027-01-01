@@ -845,6 +845,7 @@
           <button type="button" data-quizmode="caged">CAGED</button>
         </div>
         <div class="quiz-stats">
+          <span>Today <b id="quizToday">0 of 10</b></span>
           <span>Score <b id="quizScore">0 / 0</b></span>
           <span>Streak <b id="quizStreak">0</b></span>
           <span>Best <b id="quizBest">0</b></span>
@@ -2852,6 +2853,8 @@
     if (!saved || saved.day !== today) saved = quizCount.kept && quizCount.kept.day === today ? quizCount.kept : {day: today, n: 0};
     saved.n += add || 0; quizCount.kept = saved;
     if (add) try { localStorage.setItem('ft_webquiz', JSON.stringify(saved)); } catch(e){}
+    document.getElementById('quizToday').textContent = Math.min(saved.n, 10) + ' of 10';
+    if (add) document.getElementById('quizNextBtn').hidden = false;
     return saved.n;
   }
   function quizOver(){
@@ -2865,7 +2868,7 @@
   }
   function nextQuestion(){
     if (quizCount() >= 10){ quizOver(); return; }
-    document.getElementById('quizNextBtn').hidden = false;
+    document.getElementById('quizNextBtn').hidden = true; // no skipping: it appears once the question is answered
     document.getElementById('quizFeedback').textContent = '';
     document.getElementById('quizFeedback').className = 'feedback';
     var effectiveMode = quizMode === 'all' ? pick(ALL_QUIZ_TOPICS) : quizMode;
